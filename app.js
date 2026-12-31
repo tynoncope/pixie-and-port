@@ -682,13 +682,14 @@ function focusShipOnMap(slug, animate = true) {
   if (!live) return;
 
   fleetRouteLayer.clearLayers();
-  const hasDest = typeof live.nextLat === 'number' && typeof live.nextLng === 'number';
+  const isLiveAIS = dailyFeed.sourceMode === 'live-api';
+  const hasDest = !isLiveAIS && typeof live.nextLat === 'number' && typeof live.nextLng === 'number';
   const start = [live.lat, live.lng];
-  const pastStops = Array.isArray(live.pastStops) ? live.pastStops : [];
+  const pastStops = !isLiveAIS && Array.isArray(live.pastStops) ? live.pastStops : [];
   const boundPts = [start];
 
-  // Draw where the ship has already been this trip (solid teal sea track)
-  const pastTrail = Array.isArray(live.pastRoute) && live.pastRoute.length > 1
+  // Draw where the ship has already been this trip (only in sample snapshot mode until live port-call history is connected)
+  const pastTrail = !isLiveAIS && Array.isArray(live.pastRoute) && live.pastRoute.length > 1
     ? live.pastRoute
     : (pastStops.length > 0 ? [...pastStops.map(p => [p.lat, p.lng]), start] : []);
 
