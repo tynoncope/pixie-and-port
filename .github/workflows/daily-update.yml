@@ -1,0 +1,42 @@
+name: Daily Ship Location & Price Update
+
+on:
+  schedule:
+    # Runs once every day at 06:00 UTC (1:00 AM EST / 12:00 AM CST)
+    - cron: '0 6 * * *'
+  workflow_dispatch: # Allows manual one-click run from GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run daily updater script
+        env:
+          VESSELFINDER_API_KEY: ${{ secrets.VESSELFINDER_API_KEY }}
+          CRUISE_FEED_URL: ${{ secrets.CRUISE_FEED_URL }}
+          AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
+          AMADEUS_CLIENT_SECRET: ${{ secrets.AMADEUS_CLIENT_SECRET }}
+        run: node scripts/update-daily-data.mjs
+
+      - name: Commit & push updated daily-feed.json
+        run: |
+          if git diff --quiet data/daily-feed.json; then
+            echo "No changes to daily-feed.json"
+            exit 0
+          fi
+          git config user.name "pixie-and-port-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/daily-feed.json
+          git commit -m "chore: daily ship location & fare update ($(date -u +%Y-%m-%d))"
+          git push
