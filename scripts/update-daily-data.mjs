@@ -68,9 +68,47 @@ function resolvePortCoords(label, fallbackLat, fallbackLng) {
 }
 
 async function fetchLiveAISPositions(existingShips) {
+  const vesselApiKey = process.env.VESSELAPI_KEY;
+  if (vesselApiKey) {
+    console.log('Fetching live ship positions from VesselAPI...');
+    const updatedShips = { ...existingShips };
+    let hitCount = 0;
+    for (const [slug, imo] of Object.entries(SHIP_IMOS)) {
+      try {
+        const url = `https://api.vesselapi.com/v1/vessel/${imo}/position?filter.idType=imo`;
+        const res = await fetch(url, { headers: { Authorization: `Bearer ${vesselApiKey}` } });
+        if (!res.ok) {
+          console.warn(`VesselAPI skipped ${slug} (${imo}): HTTP ${res.status}`);
+          continue;
+        }
+        const json = await res.json();
+        const pos = json.vesselPosition || json.data || json;
+        const lat = Number(pos.latitude ?? pos.lat);
+        const lng = Number(pos.longitude ?? pos.lon ?? pos.lng);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+
+        const speed = Number(pos.sog ?? pos.speed ?? 0);
+        const course = pos.cog ?? pos.heading;
+        updatedShips[slug] = {
+          ...updatedShips[slug],
+          lat,
+          lng,
+          speedKnots: Number(speed.toFixed(1)),
+          currentStatus: speed > 1.0 ? 'At Sea' : 'In Port',
+          heading: course !== undefined && course !== null ? `${Math.round(Number(course))}°` : updatedShips[slug].heading,
+          lastAISUpdate: pos.timestamp || new Date().toISOString()
+        };
+        hitCount++;
+      } catch (err) {
+        console.warn(`VesselAPI error for ${slug}:`, err.message);
+      }
+    }
+    if (hitCount > 0) return { ships: updatedShips, updated: true };
+  }
+
   const apiKey = process.env.VESSELFINDER_API_KEY;
   if (!apiKey) {
-    console.log('No VESSELFINDER_API_KEY set — keeping existing ship coordinates.');
+    console.log('No VESSELAPI_KEY or VESSELFINDER_API_KEY set — keeping existing ship coordinates.');
     return { ships: existingShips, updated: false };
   }
 
