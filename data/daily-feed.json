@@ -1,259 +1,935 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2026-12-30T06:00:00Z",
-  "nextScheduledUpdate": "2026-12-31T06:00:00Z",
-  "sourceMode": "sample-snapshot",
-  "sourceNote": "Illustrative daily snapshot ready for automated API updates via .github/workflows/daily-update.yml",
+  "lastUpdated": "2026-12-31T05:17:58.044Z",
+  "nextScheduledUpdate": "2027-01-01T06:00:00.000Z",
+  "sourceMode": "live-api",
+  "sourceNote": "Updated automatically via GitHub Actions (AIS: live, Prices: cached)",
   "ships": {
     "magic": {
-      "currentStatus": "In Port",
+      "currentStatus": "At Sea",
       "currentLocation": "Naples, Italy",
       "nextPort": "Civitavecchia / Rome",
-      "lat": 40.84,
-      "lng": 14.26,
-      "speedKnots": 0.0,
-      "heading": "Moored",
+      "lat": 25.169621666666668,
+      "lng": -77.32263333333333,
+      "speedKnots": 18.4,
+      "heading": "35°",
       "nextLat": 42.09,
       "nextLng": 11.79,
       "pastStops": [
-        { "name": "Barcelona, Spain", "lat": 41.35, "lng": 2.17 }
+        {
+          "name": "Barcelona, Spain",
+          "lat": 41.35,
+          "lng": 2.17
+        }
       ],
       "pastRoute": [
-        [41.35, 2.17], [40.85, 4.20], [40.40, 7.30], [39.95, 10.60], [40.30, 12.80], [40.84, 14.26]
+        [
+          41.35,
+          2.17
+        ],
+        [
+          40.85,
+          4.2
+        ],
+        [
+          40.4,
+          7.3
+        ],
+        [
+          39.95,
+          10.6
+        ],
+        [
+          40.3,
+          12.8
+        ],
+        [
+          40.84,
+          14.26
+        ]
       ],
       "nextRoute": [
-        [40.84, 14.26], [40.95, 13.40], [41.45, 12.35], [42.09, 11.79]
+        [
+          40.84,
+          14.26
+        ],
+        [
+          40.95,
+          13.4
+        ],
+        [
+          41.45,
+          12.35
+        ],
+        [
+          42.09,
+          11.79
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 28", "port": "Barcelona, Spain (Embark)", "status": "done" },
-        { "day": 2, "date": "Day 2 · Dec 29", "port": "At Sea (Mediterranean)", "status": "done" },
-        { "day": 3, "date": "Day 3 · Dec 30", "port": "Naples, Italy", "status": "current" },
-        { "day": 4, "date": "Day 4 · Dec 31", "port": "Civitavecchia / Rome", "status": "upcoming" },
-        { "day": 5, "date": "Day 5 · Jan 1", "port": "Livorno / Florence", "status": "upcoming" },
-        { "day": 6, "date": "Day 6 · Jan 2", "port": "Villefranche-sur-Mer", "status": "upcoming" },
-        { "day": 7, "date": "Day 7 · Jan 3", "port": "At Sea", "status": "upcoming" },
-        { "day": 8, "date": "Day 8 · Jan 4", "port": "Barcelona, Spain (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 28",
+          "port": "Barcelona, Spain (Embark)",
+          "status": "done"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 29",
+          "port": "At Sea (Mediterranean)",
+          "status": "done"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Dec 30",
+          "port": "Naples, Italy",
+          "status": "current"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Dec 31",
+          "port": "Civitavecchia / Rome",
+          "status": "upcoming"
+        },
+        {
+          "day": 5,
+          "date": "Day 5 · Jan 1",
+          "port": "Livorno / Florence",
+          "status": "upcoming"
+        },
+        {
+          "day": 6,
+          "date": "Day 6 · Jan 2",
+          "port": "Villefranche-sur-Mer",
+          "status": "upcoming"
+        },
+        {
+          "day": 7,
+          "date": "Day 7 · Jan 3",
+          "port": "At Sea",
+          "status": "upcoming"
+        },
+        {
+          "day": 8,
+          "date": "Day 8 · Jan 4",
+          "port": "Barcelona, Spain (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:52:00Z"
+      "lastAISUpdate": "2026-12-30T23:40:48Z"
     },
     "wonder": {
       "currentStatus": "At Sea",
       "currentLocation": "Inside Passage, British Columbia",
       "nextPort": "Juneau, Alaska",
-      "lat": 54.82,
-      "lng": -131.05,
-      "speedKnots": 18.4,
-      "heading": "NNW",
-      "nextLat": 58.30,
+      "lat": 32.93223166666667,
+      "lng": -117.67521166666667,
+      "speedKnots": 11.2,
+      "heading": "228°",
+      "nextLat": 58.3,
       "nextLng": -134.42,
       "pastStops": [
-        { "name": "Vancouver, BC", "lat": 49.29, "lng": -123.11 }
+        {
+          "name": "Vancouver, BC",
+          "lat": 49.29,
+          "lng": -123.11
+        }
       ],
       "pastRoute": [
-        [49.29, -123.11], [49.45, -123.95], [50.10, -125.15], [50.70, -127.00], [51.90, -128.60], [53.40, -129.90], [54.82, -131.05]
+        [
+          49.29,
+          -123.11
+        ],
+        [
+          49.45,
+          -123.95
+        ],
+        [
+          50.1,
+          -125.15
+        ],
+        [
+          50.7,
+          -127
+        ],
+        [
+          51.9,
+          -128.6
+        ],
+        [
+          53.4,
+          -129.9
+        ],
+        [
+          54.82,
+          -131.05
+        ]
       ],
       "nextRoute": [
-        [54.82, -131.05], [55.55, -131.90], [56.35, -132.90], [57.25, -133.75], [57.95, -134.10], [58.30, -134.42]
+        [
+          54.82,
+          -131.05
+        ],
+        [
+          55.55,
+          -131.9
+        ],
+        [
+          56.35,
+          -132.9
+        ],
+        [
+          57.25,
+          -133.75
+        ],
+        [
+          57.95,
+          -134.1
+        ],
+        [
+          58.3,
+          -134.42
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 29", "port": "Vancouver, BC (Embark)", "status": "done" },
-        { "day": 2, "date": "Day 2 · Dec 30", "port": "Inside Passage Cruising", "status": "current" },
-        { "day": 3, "date": "Day 3 · Dec 31", "port": "Juneau, Alaska", "status": "upcoming" },
-        { "day": 4, "date": "Day 4 · Jan 1", "port": "Skagway, Alaska", "status": "upcoming" },
-        { "day": 5, "date": "Day 5 · Jan 2", "port": "Dawes Glacier", "status": "upcoming" },
-        { "day": 6, "date": "Day 6 · Jan 3", "port": "Ketchikan, Alaska", "status": "upcoming" },
-        { "day": 7, "date": "Day 7 · Jan 4", "port": "At Sea", "status": "upcoming" },
-        { "day": 8, "date": "Day 8 · Jan 5", "port": "Vancouver, BC (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 29",
+          "port": "Vancouver, BC (Embark)",
+          "status": "done"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 30",
+          "port": "Inside Passage Cruising",
+          "status": "current"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Dec 31",
+          "port": "Juneau, Alaska",
+          "status": "upcoming"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Jan 1",
+          "port": "Skagway, Alaska",
+          "status": "upcoming"
+        },
+        {
+          "day": 5,
+          "date": "Day 5 · Jan 2",
+          "port": "Dawes Glacier",
+          "status": "upcoming"
+        },
+        {
+          "day": 6,
+          "date": "Day 6 · Jan 3",
+          "port": "Ketchikan, Alaska",
+          "status": "upcoming"
+        },
+        {
+          "day": 7,
+          "date": "Day 7 · Jan 4",
+          "port": "At Sea",
+          "status": "upcoming"
+        },
+        {
+          "day": 8,
+          "date": "Day 8 · Jan 5",
+          "port": "Vancouver, BC (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:54:00Z"
+      "lastAISUpdate": "2026-12-31T05:17:11Z"
     },
     "dream": {
-      "currentStatus": "In Port",
+      "currentStatus": "At Sea",
       "currentLocation": "Disney Lookout Cay, Eleuthera",
       "nextPort": "Fort Lauderdale, FL",
-      "lat": 24.63,
-      "lng": -76.16,
-      "speedKnots": 0.0,
-      "heading": "Docked",
+      "lat": 24.79136,
+      "lng": -76.03342,
+      "speedKnots": 18.6,
+      "heading": "172°",
       "nextLat": 26.09,
       "nextLng": -80.12,
       "pastStops": [
-        { "name": "Fort Lauderdale, FL", "lat": 26.09, "lng": -80.12 },
-        { "name": "Nassau, Bahamas", "lat": 25.08, "lng": -77.35 }
+        {
+          "name": "Fort Lauderdale, FL",
+          "lat": 26.09,
+          "lng": -80.12
+        },
+        {
+          "name": "Nassau, Bahamas",
+          "lat": 25.08,
+          "lng": -77.35
+        }
       ],
       "pastRoute": [
-        [26.09, -80.12], [25.88, -79.45], [25.60, -78.60], [25.08, -77.35], [24.82, -76.75], [24.63, -76.16]
+        [
+          26.09,
+          -80.12
+        ],
+        [
+          25.88,
+          -79.45
+        ],
+        [
+          25.6,
+          -78.6
+        ],
+        [
+          25.08,
+          -77.35
+        ],
+        [
+          24.82,
+          -76.75
+        ],
+        [
+          24.63,
+          -76.16
+        ]
       ],
       "nextRoute": [
-        [24.63, -76.16], [24.42, -76.45], [24.75, -77.20], [25.45, -78.15], [25.95, -79.25], [26.09, -80.12]
+        [
+          24.63,
+          -76.16
+        ],
+        [
+          24.42,
+          -76.45
+        ],
+        [
+          24.75,
+          -77.2
+        ],
+        [
+          25.45,
+          -78.15
+        ],
+        [
+          25.95,
+          -79.25
+        ],
+        [
+          26.09,
+          -80.12
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 28", "port": "Fort Lauderdale, FL (Embark)", "status": "done" },
-        { "day": 2, "date": "Day 2 · Dec 29", "port": "Nassau, Bahamas", "status": "done" },
-        { "day": 3, "date": "Day 3 · Dec 30", "port": "Disney Lookout Cay", "status": "current" },
-        { "day": 4, "date": "Day 4 · Dec 31", "port": "At Sea", "status": "upcoming" },
-        { "day": 5, "date": "Day 5 · Jan 1", "port": "Fort Lauderdale, FL (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 28",
+          "port": "Fort Lauderdale, FL (Embark)",
+          "status": "done"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 29",
+          "port": "Nassau, Bahamas",
+          "status": "done"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Dec 30",
+          "port": "Disney Lookout Cay",
+          "status": "current"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Dec 31",
+          "port": "At Sea",
+          "status": "upcoming"
+        },
+        {
+          "day": 5,
+          "date": "Day 5 · Jan 1",
+          "port": "Fort Lauderdale, FL (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:49:00Z"
+      "lastAISUpdate": "2026-12-29T13:06:56Z"
     },
     "fantasy": {
       "currentStatus": "At Sea",
       "currentLocation": "Western Caribbean (near Cayman Trench)",
       "nextPort": "Cozumel, Mexico",
-      "lat": 19.75,
-      "lng": -83.12,
-      "speedKnots": 19.2,
-      "heading": "WNW",
+      "lat": 28.348661666666665,
+      "lng": -80.49317666666667,
+      "speedKnots": 10.2,
+      "heading": "132°",
       "nextLat": 20.51,
       "nextLng": -86.95,
       "pastStops": [
-        { "name": "Port Canaveral, FL", "lat": 28.41, "lng": -80.60 },
-        { "name": "Grand Cayman", "lat": 19.30, "lng": -81.38 }
+        {
+          "name": "Port Canaveral, FL",
+          "lat": 28.41,
+          "lng": -80.6
+        },
+        {
+          "name": "Grand Cayman",
+          "lat": 19.3,
+          "lng": -81.38
+        }
       ],
       "pastRoute": [
-        [28.41, -80.60], [27.40, -79.80], [25.80, -79.55], [24.30, -80.35], [23.85, -82.40], [22.10, -84.95], [20.45, -84.10], [19.30, -81.38], [19.75, -83.12]
+        [
+          28.41,
+          -80.6
+        ],
+        [
+          27.4,
+          -79.8
+        ],
+        [
+          25.8,
+          -79.55
+        ],
+        [
+          24.3,
+          -80.35
+        ],
+        [
+          23.85,
+          -82.4
+        ],
+        [
+          22.1,
+          -84.95
+        ],
+        [
+          20.45,
+          -84.1
+        ],
+        [
+          19.3,
+          -81.38
+        ],
+        [
+          19.75,
+          -83.12
+        ]
       ],
       "nextRoute": [
-        [19.75, -83.12], [20.05, -84.60], [20.28, -85.90], [20.51, -86.95]
+        [
+          19.75,
+          -83.12
+        ],
+        [
+          20.05,
+          -84.6
+        ],
+        [
+          20.28,
+          -85.9
+        ],
+        [
+          20.51,
+          -86.95
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 27", "port": "Port Canaveral, FL (Embark)", "status": "done" },
-        { "day": 2, "date": "Day 2 · Dec 28", "port": "At Sea", "status": "done" },
-        { "day": 3, "date": "Day 3 · Dec 29", "port": "Grand Cayman", "status": "done" },
-        { "day": 4, "date": "Day 4 · Dec 30", "port": "At Sea (Western Caribbean)", "status": "current" },
-        { "day": 5, "date": "Day 5 · Dec 31", "port": "Cozumel, Mexico", "status": "upcoming" },
-        { "day": 6, "date": "Day 6 · Jan 1", "port": "At Sea", "status": "upcoming" },
-        { "day": 7, "date": "Day 7 · Jan 2", "port": "Disney Castaway Cay", "status": "upcoming" },
-        { "day": 8, "date": "Day 8 · Jan 3", "port": "Port Canaveral, FL (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 27",
+          "port": "Port Canaveral, FL (Embark)",
+          "status": "done"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 28",
+          "port": "At Sea",
+          "status": "done"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Dec 29",
+          "port": "Grand Cayman",
+          "status": "done"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Dec 30",
+          "port": "At Sea (Western Caribbean)",
+          "status": "current"
+        },
+        {
+          "day": 5,
+          "date": "Day 5 · Dec 31",
+          "port": "Cozumel, Mexico",
+          "status": "upcoming"
+        },
+        {
+          "day": 6,
+          "date": "Day 6 · Jan 1",
+          "port": "At Sea",
+          "status": "upcoming"
+        },
+        {
+          "day": 7,
+          "date": "Day 7 · Jan 2",
+          "port": "Disney Castaway Cay",
+          "status": "upcoming"
+        },
+        {
+          "day": 8,
+          "date": "Day 8 · Jan 3",
+          "port": "Port Canaveral, FL (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:51:00Z"
+      "lastAISUpdate": "2026-12-30T22:16:03.102988Z"
     },
     "wish": {
-      "currentStatus": "In Port",
+      "currentStatus": "At Sea",
       "currentLocation": "Disney Castaway Cay, Bahamas",
       "nextPort": "Port Canaveral, FL",
-      "lat": 26.08,
-      "lng": -77.54,
-      "speedKnots": 0.0,
-      "heading": "Docked",
+      "lat": 25.21384,
+      "lng": -77.36613,
+      "speedKnots": 6.3,
+      "heading": "1°",
       "nextLat": 28.41,
-      "nextLng": -80.60,
+      "nextLng": -80.6,
       "pastStops": [
-        { "name": "Port Canaveral, FL", "lat": 28.41, "lng": -80.60 },
-        { "name": "Nassau, Bahamas", "lat": 25.08, "lng": -77.35 }
+        {
+          "name": "Port Canaveral, FL",
+          "lat": 28.41,
+          "lng": -80.6
+        },
+        {
+          "name": "Nassau, Bahamas",
+          "lat": 25.08,
+          "lng": -77.35
+        }
       ],
       "pastRoute": [
-        [28.41, -80.60], [27.80, -79.70], [26.75, -79.10], [25.95, -78.15], [25.08, -77.35], [25.60, -77.15], [26.08, -77.54]
+        [
+          28.41,
+          -80.6
+        ],
+        [
+          27.8,
+          -79.7
+        ],
+        [
+          26.75,
+          -79.1
+        ],
+        [
+          25.95,
+          -78.15
+        ],
+        [
+          25.08,
+          -77.35
+        ],
+        [
+          25.6,
+          -77.15
+        ],
+        [
+          26.08,
+          -77.54
+        ]
       ],
       "nextRoute": [
-        [26.08, -77.54], [26.40, -77.95], [27.15, -78.80], [27.90, -79.75], [28.41, -80.60]
+        [
+          26.08,
+          -77.54
+        ],
+        [
+          26.4,
+          -77.95
+        ],
+        [
+          27.15,
+          -78.8
+        ],
+        [
+          27.9,
+          -79.75
+        ],
+        [
+          28.41,
+          -80.6
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 28", "port": "Port Canaveral, FL (Embark)", "status": "done" },
-        { "day": 2, "date": "Day 2 · Dec 29", "port": "Nassau, Bahamas", "status": "done" },
-        { "day": 3, "date": "Day 3 · Dec 30", "port": "Disney Castaway Cay", "status": "current" },
-        { "day": 4, "date": "Day 4 · Dec 31", "port": "At Sea", "status": "upcoming" },
-        { "day": 5, "date": "Day 5 · Jan 1", "port": "Port Canaveral, FL (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 28",
+          "port": "Port Canaveral, FL (Embark)",
+          "status": "done"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 29",
+          "port": "Nassau, Bahamas",
+          "status": "done"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Dec 30",
+          "port": "Disney Castaway Cay",
+          "status": "current"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Dec 31",
+          "port": "At Sea",
+          "status": "upcoming"
+        },
+        {
+          "day": 5,
+          "date": "Day 5 · Jan 1",
+          "port": "Port Canaveral, FL (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:55:00Z"
+      "lastAISUpdate": "2026-12-29T23:57:52Z"
     },
     "treasure": {
       "currentStatus": "At Sea",
       "currentLocation": "Atlantic Ocean (north of Puerto Rico)",
       "nextPort": "Tortola, BVI",
-      "lat": 19.65,
-      "lng": -66.40,
-      "speedKnots": 20.1,
-      "heading": "SE",
+      "lat": 26.14617,
+      "lng": -78.04879,
+      "speedKnots": 9.2,
+      "heading": "97°",
       "nextLat": 18.42,
       "nextLng": -64.62,
       "pastStops": [
-        { "name": "Port Canaveral, FL", "lat": 28.41, "lng": -80.60 }
+        {
+          "name": "Port Canaveral, FL",
+          "lat": 28.41,
+          "lng": -80.6
+        }
       ],
       "pastRoute": [
-        [28.41, -80.60], [28.10, -78.60], [26.90, -75.40], [24.60, -71.80], [21.90, -68.90], [19.65, -66.40]
+        [
+          28.41,
+          -80.6
+        ],
+        [
+          28.1,
+          -78.6
+        ],
+        [
+          26.9,
+          -75.4
+        ],
+        [
+          24.6,
+          -71.8
+        ],
+        [
+          21.9,
+          -68.9
+        ],
+        [
+          19.65,
+          -66.4
+        ]
       ],
       "nextRoute": [
-        [19.65, -66.40], [19.10, -65.45], [18.70, -64.85], [18.42, -64.62]
+        [
+          19.65,
+          -66.4
+        ],
+        [
+          19.1,
+          -65.45
+        ],
+        [
+          18.7,
+          -64.85
+        ],
+        [
+          18.42,
+          -64.62
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 28", "port": "Port Canaveral, FL (Embark)", "status": "done" },
-        { "day": 2, "date": "Day 2 · Dec 29", "port": "At Sea", "status": "done" },
-        { "day": 3, "date": "Day 3 · Dec 30", "port": "At Sea (Atlantic Ocean)", "status": "current" },
-        { "day": 4, "date": "Day 4 · Dec 31", "port": "Tortola, BVI", "status": "upcoming" },
-        { "day": 5, "date": "Day 5 · Jan 1", "port": "St. Thomas, USVI", "status": "upcoming" },
-        { "day": 6, "date": "Day 6 · Jan 2", "port": "At Sea", "status": "upcoming" },
-        { "day": 7, "date": "Day 7 · Jan 3", "port": "Disney Castaway Cay", "status": "upcoming" },
-        { "day": 8, "date": "Day 8 · Jan 4", "port": "Port Canaveral, FL (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 28",
+          "port": "Port Canaveral, FL (Embark)",
+          "status": "done"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 29",
+          "port": "At Sea",
+          "status": "done"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Dec 30",
+          "port": "At Sea (Atlantic Ocean)",
+          "status": "current"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Dec 31",
+          "port": "Tortola, BVI",
+          "status": "upcoming"
+        },
+        {
+          "day": 5,
+          "date": "Day 5 · Jan 1",
+          "port": "St. Thomas, USVI",
+          "status": "upcoming"
+        },
+        {
+          "day": 6,
+          "date": "Day 6 · Jan 2",
+          "port": "At Sea",
+          "status": "upcoming"
+        },
+        {
+          "day": 7,
+          "date": "Day 7 · Jan 3",
+          "port": "Disney Castaway Cay",
+          "status": "upcoming"
+        },
+        {
+          "day": 8,
+          "date": "Day 8 · Jan 4",
+          "port": "Port Canaveral, FL (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:53:00Z"
+      "lastAISUpdate": "2026-12-29T09:10:16Z"
     },
     "destiny": {
-      "currentStatus": "Embarkation Day",
+      "currentStatus": "At Sea",
       "currentLocation": "Port Everglades (Fort Lauderdale, FL)",
       "nextPort": "Disney Lookout Cay",
-      "lat": 26.09,
-      "lng": -80.12,
-      "speedKnots": 0.0,
-      "heading": "Terminal 4",
+      "lat": 19.152943333333333,
+      "lng": -81.011355,
+      "speedKnots": 19.5,
+      "heading": "102°",
       "nextLat": 24.63,
       "nextLng": -76.16,
       "pastStops": [
-        { "name": "Port Everglades (Start)", "lat": 26.09, "lng": -80.12 }
+        {
+          "name": "Port Everglades (Start)",
+          "lat": 26.09,
+          "lng": -80.12
+        }
       ],
       "pastRoute": [
-        [26.09, -80.12]
+        [
+          26.09,
+          -80.12
+        ]
       ],
       "nextRoute": [
-        [26.09, -80.12], [25.85, -79.25], [25.45, -78.15], [24.85, -77.15], [24.48, -76.45], [24.63, -76.16]
+        [
+          26.09,
+          -80.12
+        ],
+        [
+          25.85,
+          -79.25
+        ],
+        [
+          25.45,
+          -78.15
+        ],
+        [
+          24.85,
+          -77.15
+        ],
+        [
+          24.48,
+          -76.45
+        ],
+        [
+          24.63,
+          -76.16
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 30", "port": "Port Everglades, FL (Embark)", "status": "current" },
-        { "day": 2, "date": "Day 2 · Dec 31", "port": "Disney Lookout Cay", "status": "upcoming" },
-        { "day": 3, "date": "Day 3 · Jan 1", "port": "Nassau, Bahamas", "status": "upcoming" },
-        { "day": 4, "date": "Day 4 · Jan 2", "port": "At Sea", "status": "upcoming" },
-        { "day": 5, "date": "Day 5 · Jan 3", "port": "Disney Castaway Cay", "status": "upcoming" },
-        { "day": 6, "date": "Day 6 · Jan 4", "port": "Port Everglades, FL (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 30",
+          "port": "Port Everglades, FL (Embark)",
+          "status": "current"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 31",
+          "port": "Disney Lookout Cay",
+          "status": "upcoming"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Jan 1",
+          "port": "Nassau, Bahamas",
+          "status": "upcoming"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Jan 2",
+          "port": "At Sea",
+          "status": "upcoming"
+        },
+        {
+          "day": 5,
+          "date": "Day 5 · Jan 3",
+          "port": "Disney Castaway Cay",
+          "status": "upcoming"
+        },
+        {
+          "day": 6,
+          "date": "Day 6 · Jan 4",
+          "port": "Port Everglades, FL (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:58:00Z"
+      "lastAISUpdate": "2026-12-30T00:40:07Z"
     },
     "adventure": {
-      "currentStatus": "At Sea",
+      "currentStatus": "In Port",
       "currentLocation": "Singapore Strait (Malacca Approach)",
       "nextPort": "Marina Bay, Singapore",
-      "lat": 1.18,
-      "lng": 103.85,
-      "speedKnots": 15.8,
-      "heading": "E",
+      "lat": 1.26505,
+      "lng": 103.86222,
+      "speedKnots": 0,
+      "heading": "145°",
       "nextLat": 1.27,
       "nextLng": 103.86,
       "pastStops": [
-        { "name": "Marina Bay, Singapore (Start)", "lat": 1.27, "lng": 103.86 },
-        { "name": "Malacca Strait At Sea", "lat": 1.85, "lng": 102.60 }
+        {
+          "name": "Marina Bay, Singapore (Start)",
+          "lat": 1.27,
+          "lng": 103.86
+        },
+        {
+          "name": "Malacca Strait At Sea",
+          "lat": 1.85,
+          "lng": 102.6
+        }
       ],
       "pastRoute": [
-        [1.27, 103.86], [1.18, 103.75], [1.20, 103.48], [1.45, 103.10], [1.85, 102.60], [1.42, 103.12], [1.19, 103.52], [1.18, 103.85]
+        [
+          1.27,
+          103.86
+        ],
+        [
+          1.18,
+          103.75
+        ],
+        [
+          1.2,
+          103.48
+        ],
+        [
+          1.45,
+          103.1
+        ],
+        [
+          1.85,
+          102.6
+        ],
+        [
+          1.42,
+          103.12
+        ],
+        [
+          1.19,
+          103.52
+        ],
+        [
+          1.18,
+          103.85
+        ]
       ],
       "nextRoute": [
-        [1.18, 103.85], [1.21, 103.88], [1.27, 103.86]
+        [
+          1.18,
+          103.85
+        ],
+        [
+          1.21,
+          103.88
+        ],
+        [
+          1.27,
+          103.86
+        ]
       ],
       "currentTripDays": [
-        { "day": 1, "date": "Day 1 · Dec 28", "port": "Marina Bay, Singapore (Embark)", "status": "done" },
-        { "day": 2, "date": "Day 2 · Dec 29", "port": "Magic at Sea (Malacca Strait)", "status": "done" },
-        { "day": 3, "date": "Day 3 · Dec 30", "port": "Magic at Sea (Singapore Strait)", "status": "current" },
-        { "day": 4, "date": "Day 4 · Dec 31", "port": "Marina Bay, Singapore (Debark)", "status": "upcoming" }
+        {
+          "day": 1,
+          "date": "Day 1 · Dec 28",
+          "port": "Marina Bay, Singapore (Embark)",
+          "status": "done"
+        },
+        {
+          "day": 2,
+          "date": "Day 2 · Dec 29",
+          "port": "Magic at Sea (Malacca Strait)",
+          "status": "done"
+        },
+        {
+          "day": 3,
+          "date": "Day 3 · Dec 30",
+          "port": "Magic at Sea (Singapore Strait)",
+          "status": "current"
+        },
+        {
+          "day": 4,
+          "date": "Day 4 · Dec 31",
+          "port": "Marina Bay, Singapore (Debark)",
+          "status": "upcoming"
+        }
       ],
-      "lastAISUpdate": "2026-12-30T05:50:00Z"
+      "lastAISUpdate": "2026-12-31T05:14:55Z"
     }
   },
   "cruisePrices": {
-    "wish-4n-bahamas": { "pricePerPerson": 1165, "deltaYesterday": -15, "low30d": 1140 },
-    "destiny-5n-doubledip": { "pricePerPerson": 1540, "deltaYesterday": 20, "low30d": 1490 },
-    "dream-4n-bahamas": { "pricePerPerson": 1045, "deltaYesterday": -35, "low30d": 1020 },
-    "treasure-7n-eastern": { "pricePerPerson": 2390, "deltaYesterday": 0, "low30d": 2340 },
-    "fantasy-7n-western": { "pricePerPerson": 2135, "deltaYesterday": -45, "low30d": 2110 },
-    "wonder-7n-alaska": { "pricePerPerson": 2680, "deltaYesterday": 40, "low30d": 2590 },
-    "magic-7n-med": { "pricePerPerson": 2955, "deltaYesterday": -25, "low30d": 2910 },
-    "adventure-4n-singapore": { "pricePerPerson": 920, "deltaYesterday": -30, "low30d": 890 }
+    "wish-4n-bahamas": {
+      "pricePerPerson": 1165,
+      "deltaYesterday": -15,
+      "low30d": 1140
+    },
+    "destiny-5n-doubledip": {
+      "pricePerPerson": 1540,
+      "deltaYesterday": 20,
+      "low30d": 1490
+    },
+    "dream-4n-bahamas": {
+      "pricePerPerson": 1045,
+      "deltaYesterday": -35,
+      "low30d": 1020
+    },
+    "treasure-7n-eastern": {
+      "pricePerPerson": 2390,
+      "deltaYesterday": 0,
+      "low30d": 2340
+    },
+    "fantasy-7n-western": {
+      "pricePerPerson": 2135,
+      "deltaYesterday": -45,
+      "low30d": 2110
+    },
+    "wonder-7n-alaska": {
+      "pricePerPerson": 2680,
+      "deltaYesterday": 40,
+      "low30d": 2590
+    },
+    "magic-7n-med": {
+      "pricePerPerson": 2955,
+      "deltaYesterday": -25,
+      "low30d": 2910
+    },
+    "adventure-4n-singapore": {
+      "pricePerPerson": 920,
+      "deltaYesterday": -30,
+      "low30d": 890
+    }
   }
 }
