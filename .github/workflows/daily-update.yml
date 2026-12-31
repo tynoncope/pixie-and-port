@@ -23,6 +23,7 @@ jobs:
 
       - name: Run daily updater script
         env:
+          VESSELAPI_KEY: ${{ secrets.VESSELAPI_KEY }}
           VESSELFINDER_API_KEY: ${{ secrets.VESSELFINDER_API_KEY }}
           CRUISE_FEED_URL: ${{ secrets.CRUISE_FEED_URL }}
           AMADEUS_CLIENT_ID: ${{ secrets.AMADEUS_CLIENT_ID }}
