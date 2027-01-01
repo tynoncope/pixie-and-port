@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2027-01-01T06:50:24.969Z",
+  "lastUpdated": "2027-01-01T12:37:43.659Z",
   "nextScheduledUpdate": "2027-01-02T06:00:00.000Z",
   "sourceMode": "live-api",
   "sourceNote": "Updated automatically via GitHub Actions (AIS: live, Prices: cached)",
@@ -593,10 +593,10 @@
       "currentStatus": "At Sea",
       "currentLocation": "Atlantic Ocean (north of Puerto Rico)",
       "nextPort": "Tortola, BVI",
-      "lat": 24.43531,
-      "lng": -76.03719,
+      "lat": 24.48278,
+      "lng": -76.01986,
       "speedKnots": 15.5,
-      "heading": "26°",
+      "heading": "7°",
       "nextLat": 18.42,
       "nextLng": -64.62,
       "pastStops": [
@@ -700,7 +700,7 @@
           "status": "upcoming"
         }
       ],
-      "lastAISUpdate": "2027-01-01T06:46:43Z"
+      "lastAISUpdate": "2027-01-01T06:58:20Z"
     },
     "destiny": {
       "currentStatus": "At Sea",
