@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Live daily fleet tracker for Disney Cruise Line ships. Click any ship to see its current location, where it has been, where it is heading next, and its 2027 sailing schedule." />
+  <title>Pixie &amp; Port — Live Disney Cruise Fleet Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" style="text-decoration:none;">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.1 6.4L20.5 10l-6.4 2.1L12 18.5l-2.1-6.4L3.5 10l6.4-1.6L12 2z"/>
+            <circle cx="19" cy="18.5" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Pixie &amp; Port</span>
+          <span class="brand-tag">Live Fleet Tracker</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#mapSection" class="nav-link active" style="text-decoration:none;">Live Map</a>
+        <a href="#fleetSection" class="nav-link" style="text-decoration:none;">All 8 Ships</a>
+        <a href="#scheduleSection" class="nav-link" style="text-decoration:none;">2027 Schedule</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-secondary" id="zoomAllBtn" type="button" style="height:36px;">↺ Show All Ships</button>
+        <button class="trip-btn" id="refreshFeedBtn" type="button" style="padding:8px 14px;">↻ Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section" id="mapSection" style="padding-top:24px;padding-bottom:24px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h1 style="font-family:var(--font-display);font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.08;">Disney Cruise Fleet Tracker</h1>
+            <p class="section-sub">Click any ship on the map or below to zoom in, see where it has been, and where it is heading next.</p>
+          </div>
+          <div id="feedStatusBadge" class="feed-status-inline">Loading live feed…</div>
+        </div>
+
+        <div class="fleet-map-card" style="margin-bottom:16px;">
+          <div class="fleet-map-head">
+            <h3 id="mapTitle">Global Ship Positions</h3>
+            <span id="mapSelectedHint" style="font-size:0.84rem;color:var(--ink-muted);">Click a ship pin to focus</span>
+          </div>
+          <div id="fleetLeafletMap" class="fleet-leaflet-map" style="height:490px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:16px;font-size:0.78rem;color:var(--ink-muted);flex-wrap:wrap;">
+              <span>● <strong style="color:#177886;">Teal:</strong> At Sea</span>
+              <span>● <strong style="color:#14643E;">Green:</strong> In Port</span>
+              <span>● <strong style="color:#C4933E;">Gold:</strong> Embarkation Day</span>
+              <span>— <strong style="color:#177886;">Solid:</strong> Past Track</span>
+              <span>⇢ <strong style="color:#C4933E;">Dashed:</strong> Heading Next</span>
+            </div>
+            <button type="button" class="btn-secondary" id="zoomOutInlineBtn" style="height:32px;font-size:0.78rem;">↺ Zoom Out to All 8 Ships</button>
+          </div>
+          <div id="selectedShipPanel"></div>
+        </div>
+
+        <!-- Clean Policy-Compliant AdSense Slot -->
+        <div class="ad-container" id="adSlotTop"></div>
+      </div>
+    </section>
+
+    <section class="section" id="fleetSection" style="padding-top:8px;padding-bottom:32px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div>
+            <h2>All 8 Active Ships</h2>
+            <p class="section-sub">Click any ship card to zoom the map directly to its current position and route.</p>
+          </div>
+          <span class="dock-tag" style="background:var(--gold-light);color:#6B4E16;">Disney Believe · Maiden Voyage Dec 18, 2027</span>
+        </div>
+        <div class="fleet-grid" id="fleetGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="scheduleSection" style="padding-top:8px;padding-bottom:44px;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <span class="dock-tag">Official Published Dates · 9 Ships</span>
+            <h2 style="margin-top:6px;">2027 Fleet Sailing Schedule</h2>
+            <p class="section-sub">Search all 624 published 2027 sailings by ship, departure port, destination, or event.</p>
+          </div>
+          <span id="fullScheduleCount" style="font-size:0.86rem;font-weight:600;color:var(--teal);">Loading 2027 schedule…</span>
+        </div>
+
+        <div class="ws-setup-card" style="padding:16px 18px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <input type="search" id="schedSearchInput" placeholder="Search port, destination, or event (e.g., Alaska, Tortola, Believe, Halloween)..." style="flex:1;min-width:220px;height:40px;border:1px solid var(--border-strong);border-radius:8px;padding:0 12px;background:var(--bg);font-size:0.88rem;" />
+            <select id="schedShipSelect" style="height:40px;border:1px solid var(--border-strong);border-radius:8px;padding:0 12px;background:var(--bg);font-size:0.88rem;">
+              <option value="All">All 9 Ships</option>
+            </select>
+            <select id="schedPortSelect" style="height:40px;border:1px solid var(--border-strong);border-radius:8px;padding:0 12px;background:var(--bg);font-size:0.88rem;">
+              <option value="All">All Departure Ports</option>
+            </select>
+          </div>
+          <div style="overflow-x:auto;max-height:440px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;">
+            <table class="compare-table" style="margin-top:0;">
+              <thead style="position:sticky;top:0;z-index:2;">
+                <tr>
+                  <th>Sail Date</th>
+                  <th>Ship</th>
+                  <th>Nights</th>
+                  <th>Departure Port</th>
+                  <th>Itinerary &amp; Stops</th>
+                </tr>
+              </thead>
+              <tbody id="fullScheduleBody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.8rem;color:var(--ink-muted);">
+            <span>Dates compiled from Disney Cruise Line's published 2027 schedules. Subject to change.</span>
+            <button type="button" class="btn-secondary" style="height:32px;font-size:0.78rem;" id="schedShowMoreBtn">Show More</button>
+          </div>
+        </div>
+
+        <div class="ad-container" id="adSlotFooter" style="margin-top:22px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal" id="policyModal" role="dialog" aria-modal="true" aria-label="Site Information">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 id="policyTitle" style="font-family:var(--font-display);font-size:1.85rem;">Information</h3>
+      <button class="close-btn" id="closePolicyBtn" aria-label="Close information dialog">×</button>
+    </div>
+    <div id="policyBody" class="policy-body"></div>
+  </div>
+
+  <div class="cookie-banner hidden" id="cookieBanner" role="region" aria-label="Cookie preferences">
+    <p>This site may use cookies for Google AdSense ads once enabled to help cover hosting costs. <button type="button" class="link-inline" data-policy="privacy">Privacy Policy</button></p>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button type="button" class="btn-secondary" style="height:34px;" id="cookieEssentialBtn">Essential Only</button>
+      <button type="button" class="btn-primary" style="height:34px;padding:0 14px;" id="cookieAcceptBtn">Got It</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;font-family:var(--font-display);font-size:1.25rem;">Pixie &amp; Port</strong>
+        <p style="margin-top:4px;max-width:460px;">Independent live ship tracker for Disney Cruise Line vessels. Not affiliated with or endorsed by The Walt Disney Company. Ads help cover hosting and AIS data costs.</p>
+      </div>
+      <div class="footer-links-col">
+        <div class="footer-links">
+          <button type="button" data-policy="about">About &amp; Data</button>
+          <button type="button" data-policy="privacy">Privacy &amp; Cookies</button>
+          <button type="button" data-policy="terms">Terms &amp; Disclaimer</button>
+          <button type="button" data-policy="contact">Contact</button>
+        </div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;">
+          <button type="button" class="ad-toggle-link" id="toggleAdPreviewBtn">Ad Preview Slots: On</button>
+          <span style="opacity:0.7;">© 2026 Pixie &amp; Port</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
