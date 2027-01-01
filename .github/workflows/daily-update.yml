@@ -3,7 +3,7 @@ name: Daily Ship Location & Price Update
 on:
   schedule:
     # Runs once every day at 06:00 UTC (1:00 AM EST / 12:00 AM CST)
-    - cron: '0 6 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch: # Allows manual one-click run from GitHub Actions tab
 
 permissions:
