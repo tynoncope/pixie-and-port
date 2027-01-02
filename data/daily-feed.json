@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastUpdated": "2027-01-02T12:27:37.339Z",
+  "lastUpdated": "2027-01-02T18:25:34.999Z",
   "nextScheduledUpdate": "2027-01-03T06:00:00.000Z",
   "sourceMode": "live-api",
   "sourceNote": "Updated automatically via GitHub Actions (AIS: live, Prices: cached)",
@@ -122,10 +122,10 @@
       "currentStatus": "At Sea",
       "currentLocation": "Inside Passage, British Columbia",
       "nextPort": "Juneau, Alaska",
-      "lat": 33.42088,
-      "lng": -118.219945,
+      "lat": 33.3894,
+      "lng": -118.204792,
       "speedKnots": 8.1,
-      "heading": "155°",
+      "heading": "147°",
       "nextLat": 58.3,
       "nextLng": -134.42,
       "pastStops": [
@@ -241,7 +241,7 @@
           "status": "upcoming"
         }
       ],
-      "lastAISUpdate": "2027-01-02T12:10:16Z"
+      "lastAISUpdate": "2027-01-02T17:11:15Z"
     },
     "dream": {
       "currentStatus": "At Sea",
@@ -596,7 +596,7 @@
       "lat": 26.09521,
       "lng": -80.12321666666666,
       "speedKnots": 0,
-      "heading": "258°",
+      "heading": "320°",
       "nextLat": 18.42,
       "nextLng": -64.62,
       "pastStops": [
@@ -700,16 +700,16 @@
           "status": "upcoming"
         }
       ],
-      "lastAISUpdate": "2027-01-02T12:24:44Z"
+      "lastAISUpdate": "2027-01-02T18:21:43Z"
     },
     "destiny": {
       "currentStatus": "In Port",
       "currentLocation": "Port Everglades (Fort Lauderdale, FL)",
       "nextPort": "Disney Lookout Cay",
-      "lat": 28.413011666666666,
-      "lng": -80.62818666666666,
+      "lat": 28.41301,
+      "lng": -80.62819166666667,
       "speedKnots": 0,
-      "heading": "330°",
+      "heading": "175°",
       "nextLat": 24.63,
       "nextLng": -76.16,
       "pastStops": [
@@ -789,7 +789,7 @@
           "status": "upcoming"
         }
       ],
-      "lastAISUpdate": "2027-01-02T12:25:15.304249Z"
+      "lastAISUpdate": "2027-01-02T17:46:15.192224Z"
     },
     "adventure": {
       "currentStatus": "At Sea",
